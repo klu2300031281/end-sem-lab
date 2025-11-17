@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crms-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: crms-frontend
+  template:
+    metadata:
+      labels:
+        app: crms-frontend
+    spec:
+      containers:
+        - name: 2300031281/carental_frontend
+          image: <your-dockerhub-image>
+          ports:
+            - containerPort: 80
